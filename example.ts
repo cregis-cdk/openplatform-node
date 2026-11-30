@@ -21,7 +21,8 @@ async function example() {
   try {
     // 1. Get access token
     const token = await authService.getToken();
-    console.log('Access token:', token.accessToken);
+    // Never log the token value — it's a credential.
+    console.log('Access token acquired:', token.accessToken ? 'yes' : 'no');
 
     // 2. Get authorization
     const auth = await authService.getAuthorization('your-authorization-id');

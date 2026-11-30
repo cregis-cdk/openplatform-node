@@ -217,7 +217,7 @@ describe('CregisSDK.onCallback', () => {
 
   it('rejects a callback whose appId differs from the configured appId', async () => {
     const sdk = createSDK();
-    const otherAppId = '00000000-0000-4000-8000-000000000000';
+    const otherAppId = '22222222-2222-4222-8222-222222222222';
     const req = makeRequest({ unitId: 1 }, { appIdOverride: otherAppId });
 
     await expect(sdk.onCallback(req, () => {})).rejects.toMatchObject({

@@ -1,8 +1,10 @@
 /**
- * Test credentials shared by all unit / integration tests.
+ * Test credentials shared by all unit tests.
  *
- * Values default to the SIT test environment and can be overridden with env
- * vars (e.g. in CI), mirroring tests/integration/helpers.ts.
+ * These are NON-REAL placeholder values used only to exercise signing / config
+ * logic locally (no network calls). Integration tests that talk to a real
+ * environment live under tests/integration/ and read credentials from env vars
+ * only — never bake real app secrets into the source tree.
  */
 import type { SDKConfig } from '../types';
 
@@ -15,13 +17,13 @@ export const TEST_BASE_URL =
     : 'http://127.0.0.1:1000');
 
 export const TEST_APP_ID =
-  process.env.CREGIS_APP_ID || '5c6bef2e-3da7-4d7f-9bed-9d198b9b9e16';
+  process.env.CREGIS_APP_ID || '00000000-0000-4000-8000-000000000000';
 
 export const TEST_APP_SECRET =
-  process.env.CREGIS_APP_SECRET || 'sk_mo4bd1bum5dv0s4k';
+  process.env.CREGIS_APP_SECRET || 'test-app-secret';
 
 export const TEST_AUTHORIZATION_ID =
-  process.env.CREGIS_AUTHORIZATION_ID || 'dd28de60-6061-4c3d-9ea2-3553951db5f9';
+  process.env.CREGIS_AUTHORIZATION_ID || '11111111-1111-4111-8111-111111111111';
 
 /** Build an SDKConfig using the real test credentials. */
 export function makeConfig(overrides: Partial<SDKConfig> = {}): SDKConfig {

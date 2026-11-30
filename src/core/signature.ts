@@ -58,13 +58,17 @@ export function md5(data: string): string {
 }
 
 /**
- * Generate a random nonce
+ * Generate a random nonce (cryptographically secure).
+ *
+ * Uses crypto.randomInt (CSPRNG, bias-free) instead of Math.random, which is
+ * predictable and unsuitable for anti-replay nonces. Matches the Java SDK,
+ * which uses SecureRandom.
  */
 export function generateNonce(length: number = 32): string {
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
   let result = '';
   for (let i = 0; i < length; i++) {
-    result += chars.charAt(Math.floor(Math.random() * chars.length));
+    result += chars.charAt(crypto.randomInt(0, chars.length));
   }
   return result;
 }

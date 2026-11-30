@@ -57,7 +57,7 @@ describe('isValidUUID', () => {
 describe('calculateBasicSignature', () => {
   it('matches golden value', () => {
     const sig = calculateBasicSignature({ appId, appSecret, timestamp, nonce, business: { key: 'value' } });
-    expect(sig).toBe('c759c23224f23373433392ded184c7ce');
+    expect(sig).toBe('ef2f001fc1afbd56b4008bef79bda694');
   });
   it('is stable for identical inputs', () => {
     const p = { appId, appSecret, timestamp, nonce, business: { key: 'value' } };
@@ -89,7 +89,7 @@ describe('calculateBasicSignature', () => {
 describe('calculateResourceSignature', () => {
   it('matches golden value and differs from basic', () => {
     const sig = calculateResourceSignature({ appId, appSecret, authorizationId, timestamp, nonce, business: { key: 'value' } });
-    expect(sig).toBe('d0be2bff93761728575c9ea2583dc6a3');
+    expect(sig).toBe('68002763ce9a8b5ca6f5a2d9199056d6');
     expect(sig).not.toBe(calculateBasicSignature({ appId, appSecret, timestamp, nonce, business: { key: 'value' } }));
   });
 });
