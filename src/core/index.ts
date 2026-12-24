@@ -236,6 +236,9 @@ export class CregisSDK {
    * `authorizationId` is optional: when provided the request is signed with the
    * resource signature and the gateway derives belongToResourceKey from that
    * authorization record; otherwise Basic signature is used (no authorizationId).
+   *
+   * 典型场景：把客户企业的金库托管到该企业已开通的 DEDICATED 企业 TEE 环境时，
+   * 传入该企业对应的 authorizationId 即可，由网关按授权记录解析 resourceKey。
    */
   async registerMerchant(
     request: MerchantRegisterRequest,

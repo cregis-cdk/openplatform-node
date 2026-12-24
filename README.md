@@ -179,7 +179,7 @@ sdk.getAuthorizationUrl(params: {
 
 #### `registerMerchant(request, authorizationId?)`
 
-`authorizationId` 可选：不传时无需 `authorizeId`，使用 Basic 签名；传入后使用 Resource 签名并在 `basic.authorizationId` 中携带（网关校验授权记录并据此注入 `belongToResourceKey`）。
+`authorizationId` 可选：不传时无需 `authorizeId`，使用 Basic 签名；传入后使用 Resource 签名并在 `basic.authorizationId` 中携带（网关校验授权记录并据此注入 `belongToResourceKey`）。典型场景：把客户企业金库托管到该企业已开通的 DEDICATED 企业 TEE 环境时，只需传该企业对应的 `authorizationId`（`envMode` / `hostEcode` 会被网关剥离，不能自行指定）。
 
 ```typescript
 sdk.registerMerchant(request: MerchantRegisterRequest, authorizationId?: string): Promise<MerchantRegisterResult>
