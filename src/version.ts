@@ -4,7 +4,7 @@
  */
 
 /** npm package name */
-export const SDK_NAME = '@cregis-kit/openplatform-node';
+export const SDK_NAME = '@cregis-cdk/openplatform-node';
 
 /** Package version — bump together with package.json */
 export const SDK_VERSION = '1.5.1';

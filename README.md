@@ -42,7 +42,7 @@ Cregis 托管开放平台官方 Node.js SDK（服务端），覆盖 **OAuth 授�
 ## 安装
 
 ```bash
-npm install @cregis-kit/openplatform-node
+npm install @cregis-cdk/openplatform-node
 ```
 
 要求 Node.js >= 18.0.0。
@@ -52,7 +52,7 @@ npm install @cregis-kit/openplatform-node
 ## 快速开始
 
 ```typescript
-import { CregisSDK } from '@cregis-kit/openplatform-node';
+import { CregisSDK } from '@cregis-cdk/openplatform-node';
 
 const sdk = new CregisSDK({
   baseUrl: 'https://custody-sit.cregis.ae/openplatform', // SIT
@@ -1093,7 +1093,7 @@ await sdk.onCallback(req, async (payload) => {
 所有失败的调用都抛 `SDKError`。业务码（网关码或 custody 码）在 `error.apiCode` 中原样保留，SDK 另外把它归类到 `error.code`，并附带常量名、含义、分类与是否可重试。
 
 ```typescript
-import { CregisSDK, SDKError, SDKErrorCode, isCustodyError } from '@cregis-kit/openplatform-node';
+import { CregisSDK, SDKError, SDKErrorCode, isCustodyError } from '@cregis-cdk/openplatform-node';
 
 try {
   await sdk.createPayout(authorizeId, request);
