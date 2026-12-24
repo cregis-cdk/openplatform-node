@@ -4,7 +4,7 @@
   "description": "Cregis OpenPlatform Node.js SDK - Server-side SDK for backend integration",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ZoranWong/custody-openplatfrom.git"
+    "url": "https://github.com/cregis-kit/openplatform-node.git"
   },
   "main": "dist/index.js",
   "module": "dist/index.mjs",
