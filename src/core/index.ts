@@ -230,10 +230,27 @@ export class CregisSDK {
 
   // ============ Merchant / User / Board ============
 
-  /** Register merchant enterprise. POST /api/thirdparty/merchant/register (no authorizationId) */
+  /**
+   * Register merchant enterprise. POST /api/thirdparty/merchant/register
+   *
+   * `authorizationId` is optional: when provided the request is signed with the
+   * resource signature and the gateway derives belongToResourceKey from that
+   * authorization record; otherwise Basic signature is used (no authorizationId).
+   */
   async registerMerchant(
     request: MerchantRegisterRequest,
+    authorizationId?: string,
   ): Promise<MerchantRegisterResult> {
+    if (authorizationId) {
+      const { basic, business } = this.buildResourceRequest(
+        authorizationId,
+        request,
+      );
+      return this.http.post<MerchantRegisterResult>(
+        '/api/thirdparty/merchant/register',
+        { basic, business },
+      );
+    }
     const timestamp = getTimestamp();
     const nonce = generateNonce();
     const business = request as unknown as Record<string, unknown>;
@@ -246,7 +263,7 @@ export class CregisSDK {
     });
     return this.http.post<MerchantRegisterResult>(
       '/api/thirdparty/merchant/register',
-      { basic, business: request as unknown as Record<string, unknown> },
+      { basic, business },
     );
   }
 

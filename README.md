@@ -177,12 +177,12 @@ sdk.getAuthorizationUrl(params: {
 
 ### 商户 / 用户 / Board
 
-#### `registerMerchant(request)`
+#### `registerMerchant(request, authorizationId?)`
 
-无需 `authorizeId`，使用 Basic 签名。
+`authorizationId` 可选：不传时无需 `authorizeId`，使用 Basic 签名；传入后使用 Resource 签名并在 `basic.authorizationId` 中携带（网关校验授权记录并据此注入 `belongToResourceKey`）。
 
 ```typescript
-sdk.registerMerchant(request: MerchantRegisterRequest): Promise<MerchantRegisterResult>
+sdk.registerMerchant(request: MerchantRegisterRequest, authorizationId?: string): Promise<MerchantRegisterResult>
 ```
 
 **返回**

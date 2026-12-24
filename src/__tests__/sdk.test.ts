@@ -153,6 +153,18 @@ describe('CregisSDK merchant/user/board endpoints', () => {
     expect((body.basic as any).authorizationId).toBeUndefined();
   });
 
+  it('registerMerchant with authorizationId posts resource signature', async () => {
+    const sdk = createSDK();
+    const spy = spyPost();
+    await sdk.registerMerchant(
+      { legalName: 'Acme', appId: config.appId } as any,
+      RAK,
+    );
+    const [url, body] = lastPost(spy as any);
+    expect(url).toBe('/api/thirdparty/merchant/register');
+    expect((body.basic as any).authorizationId).toBe(RAK);
+  });
+
   it('addUser posts to /user/add', async () => {
     const sdk = createSDK();
     const spy = spyPost();
