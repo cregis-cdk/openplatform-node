@@ -100,7 +100,7 @@ const sdk = new CregisSDK({
 });
 
 async function main() {
-  // 1. 生成授权地址，交给前端打开（授权页 / Web SDK 会拿到用户同意后的 authorizeId）
+  // 1. 生成授权地址，交给前端打开（授权页 / Web SDK 会拿到用户同意后的 authorizationId）
   const { authorizeUrl } = await sdk.getAuthorizationUrl({
     permissions: ['read'],
     state: 'csrf-state',
@@ -109,18 +109,18 @@ async function main() {
   });
   console.log('Open in browser to authorize:', authorizeUrl);
 
-  // 2. 授权成功后，业务侧保存 authorizeId（后续所有业务接口的第一个参数）
-  const authorizeId = process.env.CREGIS_AUTHORIZE_ID!;
+  // 2. 授权成功后，业务侧保存 authorizationId（后续所有业务接口的第一个参数）
+  const authorizationId = process.env.CREGIS_AUTHORIZE_ID!;
 
   // 3. 查询财务单元及其账户
-  const units = await sdk.listTreasuryUnits(authorizeId);
+  const units = await sdk.listTreasuryUnits(authorizationId);
   const unit = units[0];
-  const accounts = await sdk.listUnitAccount(authorizeId, unit.id);
+  const accounts = await sdk.listUnitAccount(authorizationId, unit.id);
   const payin = accounts.find((a) => a.type === 'PAYIN');
   if (!payin) throw new Error('no PAYIN account in this unit');
 
   // 4. 为收款账户生成一个地址，作为本次出金的来源地址
-  const created = await sdk.createUnitAddress(authorizeId, {
+  const created = await sdk.createUnitAddress(authorizationId, {
     unitId: unit.id,
     accountType: payin.type,
     coinId: payin.coinId,
@@ -130,7 +130,7 @@ async function main() {
   const fromAddress = created[0].address;
 
   // 5. 发起出金：返回审批任务（taskId），需签名后提交
-  const task = await sdk.createPayout(authorizeId, {
+  const task = await sdk.createPayout(authorizationId, {
     unitId: unit.id,
     fromAccountId: payin.id,
     fromAddress,
@@ -142,7 +142,7 @@ async function main() {
   });
 
   // 6. 提交审批任务
-  await sdk.submitTask(authorizeId, task.taskId, { confirmed: true });
+  await sdk.submitTask(authorizationId, task.taskId, { confirmed: true });
   console.log('payout task submitted:', task.taskId);
 }
 
@@ -166,7 +166,7 @@ main().catch((error) => {
 });
 ```
 
-> `authorizeId` 由授权页 / Web SDK 在用户授权完成后返回（全局事件 `authorization_succeed`），由业务侧后端保存。`POST /api/thirdparty/oauth/verify` 是 Custody 后台回调网关的内部接口，不是开发者接口，SDK 不提供对应方法。
+> `authorizationId` 由授权页 / Web SDK 在用户授权完成后返回（全局事件 `authorization_succeed`），由业务侧后端保存。`POST /api/thirdparty/oauth/verify` 是 Custody 后台回调网关的内部接口，不是开发者接口，SDK 不提供对应方法。
 
 ## 配置
 
@@ -208,7 +208,7 @@ sdk.getConfig(); // => { baseUrl, appId, timeout, debug }（不含 appSecret）
 
 ## API Reference
 
-所有方法均从 `@cregis-cdk/openplatform-node` 导出的 `CregisSDK` 实例上调用。除特别说明外，第一个参数均为 `authorizationId`（即 `authorizeId`），路径均为网关相对路径（POST）。
+所有方法均从 `@cregis-cdk/openplatform-node` 导出的 `CregisSDK` 实例上调用。除特别说明外，第一个参数均为 `authorizationId`，路径均为网关相对路径（POST）。
 
 ### OAuth 授权
 
@@ -241,7 +241,7 @@ sdk.getAuthorizationUrl(params: {
 
 `authorizationId` 可选：
 
-- **不传**：使用 Basic 签名，不需要 `authorizeId`。
+- **不传**：使用 Basic 签名，不需要 `authorizationId`。
 - **传入**：改用 Resource 签名并在 `basic.authorizationId` 中携带，网关按授权记录解析 `belongToResourceKey`。典型场景是把客户企业金库托管到该企业已开通的 **DEDICATED 企业 TEE 环境**时，传入该企业对应的 `authorizationId` 即可（`envMode` / `hostEcode` 会被网关剥离，不能由调用方指定）。
 
 ```typescript
@@ -279,7 +279,7 @@ const result = await sdk.registerMerchant({
 |------|------|------|
 | `ecode` | `string` | 企业 code |
 | `vaultCode` | `string` | 金库 code |
-| `authorizedId` | `string \| undefined` | 网关授权记录 ID（等同于 `authorizeId`），可直接作为后续请求的 `authorizationId`；仅首次注册（未命中幂等）返回 |
+| `authorizedId` | `string \| undefined` | 网关授权记录 ID（即 `authorizationId`），可直接作为后续请求的 `authorizationId`；仅首次注册（未命中幂等）返回 |
 | `resourceAccessKey` | `string \| null \| undefined` | 企业级访问 key（上游字段）；经网关调用时会被剥离 |
 | `alreadyExists` | `boolean` | 是否命中幂等（已存在） |
 | `merchant` | `Merchant` | 企业详情 |
@@ -338,7 +338,7 @@ sdk.updateBoard(authorizationId, request: {
 #### `createTreasuryUnit(authorizationId, request)`
 
 ```typescript
-const unit = await sdk.createTreasuryUnit(authorizeId, {
+const unit = await sdk.createTreasuryUnit(authorizationId, {
   unitName: 'Payment Unit',
   businessScope: 'DEDICATED_ACCOUNT',   // DEDICATED_ACCOUNT | OMNIBUS_ACCOUNT | OPEN_API_PROXY
   topology: 'SINGLE_GENERAL',           // ORBIT | SINGLE_GENERAL | QUAD_SMART_ISOLATION
@@ -493,7 +493,7 @@ sdk.updateWhitelist(authorizationId, request: {
 #### `createPayout(authorizationId, request)`
 
 ```typescript
-const task = await sdk.createPayout(authorizeId, {
+const task = await sdk.createPayout(authorizationId, {
   unitId: 80,
   fromAccountId: 123,
   fromAddress: '0x...',
@@ -922,7 +922,7 @@ import {
 } from '@cregis-cdk/openplatform-node';
 
 try {
-  await sdk.createPayout(authorizeId, request);
+  await sdk.createPayout(authorizationId, request);
 } catch (error) {
   if (error instanceof SDKError) {
     error.code;        // SDKErrorCode（分类）
@@ -1099,7 +1099,7 @@ SDK 会自行拼接 `/api/thirdparty/...` 路径，`baseUrl` 不要带尾斜杠�
 
 **其他**
 
-- `merchant/register` 响应的 `authorizedId` 字段（等同 `authorizeId`，首次注册时返回）；`resourceAccessKey` 经网关调用时会被剥离，改为可选。
+- `merchant/register` 响应的 `authorizedId` 字段（即 `authorizationId`，首次注册时返回）；`resourceAccessKey` 经网关调用时会被剥离，改为可选。
 - 请求携带 `User-Agent` 与 `X-SDK-Name` / `X-SDK-Version` / `X-SDK-Language`，网关据此记录 SDK 身份。
 
 ### 1.1.0

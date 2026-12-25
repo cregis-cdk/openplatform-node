@@ -62,7 +62,7 @@ export interface OAuthToken {
 }
 
 export interface AuthorizationResult {
-  authorizeId: string;
+  authorizationId: string;
   authorizeUrl?: string;
   expiresIn?: number;
 }
@@ -774,7 +774,7 @@ export interface MerchantRegisterResult {
   ecode: string;
   vaultCode: string;
   /**
-   * Gateway-side authorization record id (same value as `authorizeId`), usable
+   * Gateway-side authorization record id (same value as `authorizationId`), usable
    * directly as `basic.authorizationId` for subsequent resource calls.
    * Present only on first registration; absent when `alreadyExists` is true.
    */
