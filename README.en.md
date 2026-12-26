@@ -236,6 +236,8 @@ All methods are called on a `CregisSDK` instance exported from `@cregis-cdk/open
 
 ### OAuth Authorization
 
+> The authorization page language is carried by the returned `authorizeUrl`: the gateway writes a `language` parameter based on the request language (`Accept-Language`, `zh` / `en`), and the authorization page follows it automatically — no extra parameter is needed.
+
 | Method | Returns | Gateway Path | Signature |
 |------|------|----------|------|
 | `getAuthorizationUrl(params)` | `GetAuthorizationUrlResult` | `/api/thirdparty/oauth/authorizeUrl` | Basic |
