@@ -58,7 +58,7 @@ Cregis 托管开放平台官方 Node.js SDK（服务端），面向对接 **OAut
 - 通过**三方平台接口**（`merchant/register`）创建的企业都是 **SHARED 共享 TEE 类型**，分两种共享模式：
   - **公共安全域**：没有独立的 DEDICATED 企业提供 TEE 环境时，企业共享平台公共 TEE 安全环境。
   - **私有安全域**：业务服务商（开发者）在 Custody 注册了 DEDICATED 企业时，其为商户代建的企业共享该独立 TEE（私有安全域）。
-- 模式 3 的 `belongToResourceKey` 由网关按授权记录 / 应用绑定自动注入，调用方**不能自行指定 `envMode` / `hostEcode`**（网关会剥离这两个字段）。
+- 模式 3 代建企业的环境归属由宿主企业授权自动确定，无需自行传入环境参数。
 - 本 SDK 对应方法：授权 `sdk.getAuthorizationUrl(...)`；模式 3 代建企业 `sdk.registerMerchant(request, authorizationId)`。
 
 ---
@@ -266,7 +266,7 @@ sdk.getAuthorizationUrl(params: {
 `authorizationId` 可选：
 
 - **不传**：使用 Basic 签名，不需要 `authorizationId`。
-- **传入**：改用 Resource 签名并在 `basic.authorizationId` 中携带，网关按授权记录解析 `belongToResourceKey`。典型场景是把客户企业金库托管到该企业已开通的 **DEDICATED 企业 TEE 环境**时，传入该企业对应的 `authorizationId` 即可（`envMode` / `hostEcode` 会被网关剥离，不能由调用方指定）。
+- **传入**：改用 Resource 签名并在 `basic.authorizationId` 中携带，由网关按授权记录确定归属。典型场景是把客户企业金库托管到该企业已开通的 **DEDICATED 企业 TEE 环境**时，传入该企业对应的 `authorizationId` 即可。
 
 ```typescript
 const result = await sdk.registerMerchant({

@@ -58,7 +58,7 @@ The OpenPlatform supports three access modes. **The vault runtime environment (T
 - Enterprises created through the **third-party platform API** (`merchant/register`) are all of the **SHARED shared TEE type**, with two sharing modes:
   - **Public security domain**: when no independent DEDICATED enterprise provides a TEE environment, the enterprise shares the platform's public TEE security environment.
   - **Private security domain**: when the service provider (developer) has registered a DEDICATED enterprise in Custody, the enterprises it creates on behalf of merchants share that independent TEE (private security domain).
-- In mode 3, `belongToResourceKey` is automatically injected by the gateway based on the authorization record / app binding; callers **cannot specify `envMode` / `hostEcode` themselves** (the gateway strips these two fields).
+- In mode 3, the environment of hosted enterprises is determined automatically by the host enterprise authorization — no environment parameters are needed.
 - Corresponding SDK methods: authorization `sdk.getAuthorizationUrl(...)`; mode 3 enterprise creation `sdk.registerMerchant(request, authorizationId)`.
 
 ---
@@ -266,7 +266,7 @@ Returns `authorizeUrl` (hand it to the frontend to open) and `expiresIn` (second
 `authorizationId` is optional:
 
 - **Omitted**: uses Basic signing and does not need `authorizationId`.
-- **Provided**: switches to Resource signing and carries it in `basic.authorizationId`; the gateway resolves `belongToResourceKey` from the authorization record. A typical scenario is hosting a customer enterprise's vault in that enterprise's enabled **DEDICATED enterprise TEE environment** — just pass the `authorizationId` corresponding to that enterprise (`envMode` / `hostEcode` are stripped by the gateway and cannot be specified by the caller).
+- **Provided**: switches to Resource signing and carries it in `basic.authorizationId`; the gateway determines the ownership from the authorization record. A typical scenario is hosting a customer enterprise's vault in that enterprise's enabled **DEDICATED enterprise TEE environment** — just pass the `authorizationId` corresponding to that enterprise.
 
 ```typescript
 const result = await sdk.registerMerchant({
