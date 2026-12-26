@@ -20,9 +20,9 @@ import {
   healthCheck,
   printDiagnostic,
 } from './helpers';
-import { CregisSDK } from '../../src';
+import { CregisCdkClient } from '../../src';
 
-let sdk: CregisSDK;
+let sdk: CregisCdkClient;
 
 beforeAll(async () => {
   const healthy = await healthCheck();

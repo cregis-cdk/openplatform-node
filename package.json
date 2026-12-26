@@ -1,6 +1,6 @@
 {
   "name": "@cregis-cdk/openplatform-node",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Cregis OpenPlatform Node.js SDK - Server-side SDK for backend integration",
   "repository": {
     "type": "git",

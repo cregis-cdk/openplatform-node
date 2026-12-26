@@ -29,7 +29,7 @@ import { CallbackService } from './callback.service';
 /**
  * Cregis OpenPlatform Node.js SDK
  */
-export class CregisSDK {
+export class CregisCdkClient {
   private readonly config: SDKConfig;
   private readonly http: HttpClient;
   private readonly callbackService: CallbackService;
@@ -590,7 +590,7 @@ export class CregisSDK {
         'Invalid callback signature',
       );
     if (this.config.debug)
-      console.log('[CregisSDK] Callback verified:', { event, timestamp });
+      console.log('[CregisCdkClient] Callback verified:', { event, timestamp });
     await callback(req.body as CallbackPayload, event);
   }
 

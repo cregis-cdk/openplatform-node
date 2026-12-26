@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { CregisSDK } from '../core';
+import { CregisCdkClient } from '../core';
 import { HttpClient } from '../core/http';
 import type { SDKConfig } from '../types';
 import { makeConfig, TEST_AUTHORIZATION_ID } from './fixtures';
@@ -8,8 +8,8 @@ const config: SDKConfig = makeConfig();
 
 const RAK = TEST_AUTHORIZATION_ID;
 
-function createSDK(): CregisSDK {
-  return new CregisSDK(config);
+function createSDK(): CregisCdkClient {
+  return new CregisCdkClient(config);
 }
 
 afterEach(() => {
@@ -26,7 +26,7 @@ function lastPost(spy: ReturnType<typeof vi.fn>) {
   return spy.mock.calls[spy.mock.calls.length - 1] as [string, Record<string, unknown>];
 }
 
-describe('CregisSDK treasury endpoints', () => {
+describe('CregisCdkClient treasury endpoints', () => {
   it('createTreasuryUnit posts to /treasury/create with business', async () => {
     const sdk = createSDK();
     const spy = spyPost();
@@ -143,7 +143,7 @@ describe('CregisSDK treasury endpoints', () => {
   });
 });
 
-describe('CregisSDK merchant/user/board endpoints', () => {
+describe('CregisCdkClient merchant/user/board endpoints', () => {
   it('registerMerchant posts to /merchant/register with basic signature (no authorizationId)', async () => {
     const sdk = createSDK();
     const spy = spyPost();
@@ -200,7 +200,7 @@ describe('CregisSDK merchant/user/board endpoints', () => {
   });
 });
 
-describe('CregisSDK payout/transaction/submit endpoints', () => {
+describe('CregisCdkClient payout/transaction/submit endpoints', () => {
   it('createPayout posts to /treasury/payout', async () => {
     const sdk = createSDK();
     const spy = spyPost();
@@ -302,7 +302,7 @@ describe('CregisSDK payout/transaction/submit endpoints', () => {
   });
 });
 
-describe('CregisSDK oauth endpoints', () => {
+describe('CregisCdkClient oauth endpoints', () => {
   it('getAuthorizationUrl posts permissions/state/callback/token', async () => {
     const sdk = createSDK();
     const spy = vi.spyOn(HttpClient.prototype, 'post').mockResolvedValue({ authorizeUrl: 'x', expiresIn: 1 } as never);

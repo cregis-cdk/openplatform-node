@@ -27,7 +27,7 @@ Cregis 托管开放平台官方 Node.js SDK（服务端），面向对接 **OAut
 
 覆盖 **26 个业务接口**，另提供回调验签 `onCallback` 与配置查询 `getConfig`。
 
-**当前版本：1.5.1**（变更见 [版本与变更](#版本与变更)）
+**当前版本：1.5.2**（变更见 [版本与变更](#版本与变更)）
 
 ## 简介
 
@@ -112,12 +112,12 @@ npm install @cregis-cdk/openplatform-node
 
 ```typescript
 import {
-  CregisSDK,
+  CregisCdkClient,
   SDKError,
   SDKErrorCode,
 } from '@cregis-cdk/openplatform-node';
 
-const sdk = new CregisSDK({
+const sdk = new CregisCdkClient({
   baseUrl: 'https://custody-sit.cregis.ae/openplatform', // SIT
   appId: 'your-app-id-uuid',
   appSecret: 'your-app-secret',
@@ -195,7 +195,7 @@ main().catch((error) => {
 ## 配置
 
 ```typescript
-new CregisSDK(config: SDKConfig)
+new CregisCdkClient(config: SDKConfig)
 ```
 
 | 参数 | 类型 | 必填 | 默认 | 说明 |
@@ -232,7 +232,7 @@ sdk.getConfig(); // => { baseUrl, appId, timeout, debug }（不含 appSecret）
 
 ## API Reference
 
-所有方法均从 `@cregis-cdk/openplatform-node` 导出的 `CregisSDK` 实例上调用。除特别说明外，第一个参数均为 `authorizationId`，路径均为网关相对路径（POST）。
+所有方法均从 `@cregis-cdk/openplatform-node` 导出的 `CregisCdkClient` 实例上调用。除特别说明外，第一个参数均为 `authorizationId`，路径均为网关相对路径（POST）。
 
 ### OAuth 授权
 
@@ -892,9 +892,9 @@ sdk.onCallback(
 
 ```typescript
 import express from 'express';
-import { CregisSDK, SDKError, SDKErrorCode } from '@cregis-cdk/openplatform-node';
+import { CregisCdkClient, SDKError, SDKErrorCode } from '@cregis-cdk/openplatform-node';
 
-const sdk = new CregisSDK({
+const sdk = new CregisCdkClient({
   baseUrl: 'https://custody-sit.cregis.ae/openplatform',
   appId: process.env.CREGIS_APP_ID!,
   appSecret: process.env.CREGIS_APP_SECRET!,
@@ -940,7 +940,7 @@ app.post('/webhooks/cregis', async (req, res) => {
 
 ```typescript
 import {
-  CregisSDK,
+  CregisCdkClient,
   SDKError,
   SDKErrorCode,
   isCustodyError,
@@ -1067,6 +1067,17 @@ try {
 SDK 会自行拼接 `/api/thirdparty/...` 路径，`baseUrl` 不要带尾斜杠。
 
 ## 版本与变更
+
+### 1.5.2
+
+**变更**
+
+- 客户端类 `CregisSDK` 重命名为 `CregisCdkClient`（`CregisSDK` 保留为兼容别名）。
+
+**修正**
+
+- 移除未使用的 `AuthorizationResult` 类型定义（`oauth/authorizeUrl` 仅返回 `authorizeUrl` / `expiresIn`，实际返回类型为 `GetAuthorizationUrlResult`）。
+- 文档更新（中英文 README、接入模式与金库环境、授权页语言说明）。
 
 ### 1.5.1
 

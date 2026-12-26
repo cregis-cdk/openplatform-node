@@ -4,7 +4,7 @@
  * Node.js SDK for backend integration with Cregis Custody OpenPlatform.
  */
 
-export { CregisSDK } from './core';
+export { CregisCdkClient, CregisCdkClient as CregisSDK } from './core';
 export {
   SDKError,
   SDKErrorCode,

@@ -1,4 +1,4 @@
-import { CregisSDK, SDKConfig } from './src';
+import { CregisCdkClient, SDKConfig } from './src';
 
 // Example usage
 
@@ -11,7 +11,7 @@ const config: SDKConfig = {
 };
 
 // Initialize SDK
-const sdk = new CregisSDK(config);
+const sdk = new CregisCdkClient(config);
 
 // Get Auth Service
 const authService = sdk.getAuthService();

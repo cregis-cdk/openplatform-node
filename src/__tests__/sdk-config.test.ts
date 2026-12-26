@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { CregisSDK, SDKError, SDKErrorCode } from '../core';
+import { CregisCdkClient, SDKError, SDKErrorCode } from '../core';
 import { HttpClient } from '../core/http';
 import { calculateResourceSignature } from '../core/signature';
 import type { SDKConfig } from '../types';
@@ -13,14 +13,14 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('CregisSDK config validation', () => {
+describe('CregisCdkClient config validation', () => {
   it('constructs with a valid config', () => {
-    expect(() => new CregisSDK(validConfig)).not.toThrow();
+    expect(() => new CregisCdkClient(validConfig)).not.toThrow();
   });
 
   it('rejects a missing baseUrl', () => {
     try {
-      new CregisSDK({ ...validConfig, baseUrl: '' });
+      new CregisCdkClient({ ...validConfig, baseUrl: '' });
       expect.fail('should throw');
     } catch (e) {
       expect((e as SDKError).code).toBe(SDKErrorCode.CONFIG_MISSING_BASE_URL);
@@ -29,7 +29,7 @@ describe('CregisSDK config validation', () => {
 
   it('rejects a missing appId', () => {
     try {
-      new CregisSDK({ ...validConfig, appId: '' });
+      new CregisCdkClient({ ...validConfig, appId: '' });
       expect.fail('should throw');
     } catch (e) {
       expect((e as SDKError).code).toBe(SDKErrorCode.CONFIG_MISSING_APP_ID);
@@ -38,7 +38,7 @@ describe('CregisSDK config validation', () => {
 
   it('rejects a non-UUID appId', () => {
     try {
-      new CregisSDK({ ...validConfig, appId: 'not-a-uuid' });
+      new CregisCdkClient({ ...validConfig, appId: 'not-a-uuid' });
       expect.fail('should throw');
     } catch (e) {
       expect((e as SDKError).code).toBe(SDKErrorCode.CONFIG_INVALID_APP_ID);
@@ -47,7 +47,7 @@ describe('CregisSDK config validation', () => {
 
   it('rejects a missing appSecret', () => {
     try {
-      new CregisSDK({ ...validConfig, appSecret: '' });
+      new CregisCdkClient({ ...validConfig, appSecret: '' });
       expect.fail('should throw');
     } catch (e) {
       expect((e as SDKError).code).toBe(SDKErrorCode.CONFIG_MISSING_APP_SECRET);
@@ -55,9 +55,9 @@ describe('CregisSDK config validation', () => {
   });
 });
 
-describe('CregisSDK.getConfig', () => {
+describe('CregisCdkClient.getConfig', () => {
   it('returns baseUrl/appId/timeout/debug and never the appSecret', () => {
-    const sdk = new CregisSDK({ ...validConfig, timeout: 5000, debug: true });
+    const sdk = new CregisCdkClient({ ...validConfig, timeout: 5000, debug: true });
     const cfg = sdk.getConfig();
 
     expect(cfg).toEqual({
@@ -71,7 +71,7 @@ describe('CregisSDK.getConfig', () => {
   });
 });
 
-describe('CregisSDK request shape', () => {
+describe('CregisCdkClient request shape', () => {
   function spyPost() {
     return vi
       .spyOn(HttpClient.prototype, 'post')
@@ -79,7 +79,7 @@ describe('CregisSDK request shape', () => {
   }
 
   it('resource endpoints carry a signature that matches the documented algorithm', async () => {
-    const sdk = new CregisSDK(validConfig);
+    const sdk = new CregisCdkClient(validConfig);
     const spy = spyPost();
 
     await sdk.listTreasuryUnits(RAK, { pageSize: 10, pageNum: 1 });
@@ -106,7 +106,7 @@ describe('CregisSDK request shape', () => {
   });
 
   it('getAuthorizationUrl must not carry an authorizationId', async () => {
-    const sdk = new CregisSDK(validConfig);
+    const sdk = new CregisCdkClient(validConfig);
     const spy = spyPost();
 
     await sdk.getAuthorizationUrl({ permissions: ['read'], state: 's', token: 't' });
@@ -119,7 +119,7 @@ describe('CregisSDK request shape', () => {
   });
 
   it('omits optional query fields that are not supplied', async () => {
-    const sdk = new CregisSDK(validConfig);
+    const sdk = new CregisCdkClient(validConfig);
     const spy = spyPost();
 
     await sdk.listTransferOutOrders(RAK, {});
@@ -129,7 +129,7 @@ describe('CregisSDK request shape', () => {
   });
 
   it('keeps queryList when paginating', async () => {
-    const sdk = new CregisSDK(validConfig);
+    const sdk = new CregisCdkClient(validConfig);
     const spy = spyPost();
 
     await sdk.listActivities(RAK, {
@@ -149,7 +149,7 @@ describe('CregisSDK request shape', () => {
   });
 
   it('propagates HTTP errors to the caller', async () => {
-    const sdk = new CregisSDK(validConfig);
+    const sdk = new CregisCdkClient(validConfig);
     vi.spyOn(HttpClient.prototype, 'post').mockRejectedValue(
       new SDKError(SDKErrorCode.API_NOT_FOUND, 'not found', 404)
     );

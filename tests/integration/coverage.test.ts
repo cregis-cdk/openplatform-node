@@ -20,9 +20,9 @@ import {
   BASE_URL, APP_ID, RESOURCE_KEY, TREASURY_UNIT_ID,
   createSDK, healthCheck, printDiagnostic,
 } from './helpers';
-import { CregisSDK, SDKError } from '../../src';
+import { CregisCdkClient, SDKError } from '../../src';
 
-let sdk: CregisSDK;
+let sdk: CregisCdkClient;
 let authorizeId: string;
 let payinAccountId: number;
 let payinCoinId: string;

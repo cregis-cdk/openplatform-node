@@ -27,7 +27,7 @@ The official Node.js SDK (server-side) for the Cregis Custody OpenPlatform, aime
 
 Covers **26 business APIs**, plus callback verification `onCallback` and configuration lookup `getConfig`.
 
-**Current version: 1.5.1** (see [Version & Changelog](#version--changelog) for changes)
+**Current version: 1.5.2** (see [Version & Changelog](#version--changelog) for changes)
 
 ## Introduction
 
@@ -112,12 +112,12 @@ npm install @cregis-cdk/openplatform-node
 
 ```typescript
 import {
-  CregisSDK,
+  CregisCdkClient,
   SDKError,
   SDKErrorCode,
 } from '@cregis-cdk/openplatform-node';
 
-const sdk = new CregisSDK({
+const sdk = new CregisCdkClient({
   baseUrl: 'https://custody-sit.cregis.ae/openplatform', // SIT
   appId: 'your-app-id-uuid',
   appSecret: 'your-app-secret',
@@ -195,7 +195,7 @@ main().catch((error) => {
 ## Configuration
 
 ```typescript
-new CregisSDK(config: SDKConfig)
+new CregisCdkClient(config: SDKConfig)
 ```
 
 | Parameter | Type | Required | Default | Description |
@@ -232,7 +232,7 @@ The request body is uniformly `{ basic, business }`. `basic` is generated automa
 
 ## API Reference
 
-All methods are called on a `CregisSDK` instance exported from `@cregis-cdk/openplatform-node`. Unless stated otherwise, the first parameter is `authorizationId`, and paths are gateway-relative paths (POST).
+All methods are called on a `CregisCdkClient` instance exported from `@cregis-cdk/openplatform-node`. Unless stated otherwise, the first parameter is `authorizationId`, and paths are gateway-relative paths (POST).
 
 ### OAuth Authorization
 
@@ -892,9 +892,9 @@ With event:    HMAC-SHA256(appSecret, appId + "." + event + "." + timestamp + ".
 
 ```typescript
 import express from 'express';
-import { CregisSDK, SDKError, SDKErrorCode } from '@cregis-cdk/openplatform-node';
+import { CregisCdkClient, SDKError, SDKErrorCode } from '@cregis-cdk/openplatform-node';
 
-const sdk = new CregisSDK({
+const sdk = new CregisCdkClient({
   baseUrl: 'https://custody-sit.cregis.ae/openplatform',
   appId: process.env.CREGIS_APP_ID!,
   appSecret: process.env.CREGIS_APP_SECRET!,
@@ -940,7 +940,7 @@ All failed calls throw `SDKError`. The business code (gateway code or custody co
 
 ```typescript
 import {
-  CregisSDK,
+  CregisCdkClient,
   SDKError,
   SDKErrorCode,
   isCustodyError,
@@ -1067,6 +1067,17 @@ Source: `docs/third-party-api-error-codes.md` (`src/core/custody-errors.ts` in t
 The SDK appends `/api/thirdparty/...` paths itself; `baseUrl` must not have a trailing slash.
 
 ## Version & Changelog
+
+### 1.5.2
+
+**Changes**
+
+- Renamed the client class `CregisSDK` to `CregisCdkClient` (`CregisSDK` is kept as a compatibility alias).
+
+**Fixes**
+
+- Removed the unused `AuthorizationResult` type definition (`oauth/authorizeUrl` only returns `authorizeUrl` / `expiresIn`; the actual return type is `GetAuthorizationUrlResult`).
+- Documentation updates (Chinese/English READMEs, access modes & vault environment, authorization page language notes).
 
 ### 1.5.1
 
