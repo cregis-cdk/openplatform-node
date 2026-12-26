@@ -61,12 +61,6 @@ export interface OAuthToken {
   tokenType: string;
 }
 
-export interface AuthorizationResult {
-  authorizationId: string;
-  authorizeUrl?: string;
-  expiresIn?: number;
-}
-
 export interface GetAuthorizationUrlRequest {
   permissions: string[];
   state: string;
