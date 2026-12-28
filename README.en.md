@@ -27,7 +27,7 @@ The official Node.js SDK (server-side) for the Cregis Custody OpenPlatform, aime
 
 Covers **26 business APIs**, plus callback verification `onCallback` and configuration lookup `getConfig`.
 
-**Current version: 1.5.2** (see [Version & Changelog](#version--changelog) for changes)
+**Current version: 1.5.3** (see [Version & Changelog](#version--changelog) for changes)
 
 ## Introduction
 
@@ -1065,6 +1065,12 @@ Source: `docs/third-party-api-error-codes.md` (`src/core/custody-errors.ts` in t
 The SDK appends `/api/thirdparty/...` paths itself; `baseUrl` must not have a trailing slash.
 
 ## Version & Changelog
+
+### 1.5.3
+
+**Fixes**
+
+- Removed `appId` from `MerchantRegisterRequest`: the gateway injects `basic.appId` from the Basic credentials, so callers no longer pass it. README examples and field tables updated (Chinese/English).
 
 ### 1.5.2
 

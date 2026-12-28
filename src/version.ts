@@ -7,7 +7,7 @@
 export const SDK_NAME = '@cregis-cdk/openplatform-node';
 
 /** Package version — bump together with package.json */
-export const SDK_VERSION = '1.5.2';
+export const SDK_VERSION = '1.5.3';
 
 /** Implementation language reported to the gateway */
 export const SDK_LANGUAGE = 'nodejs';
