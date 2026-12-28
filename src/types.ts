@@ -730,7 +730,6 @@ export interface OwnerUser {
 
 export interface MerchantRegisterRequest {
   legalName: string;
-  appId: string;
   alias?: string;
   email?: string;
   dbaName?: string;

@@ -273,7 +273,6 @@ Returns `authorizeUrl` (hand it to the frontend to open) and `expiresIn` (second
 ```typescript
 const result = await sdk.registerMerchant({
   legalName: 'Example Trading Co.',
-  appId: 'your-app-id-uuid',
   alias: 'example-trading',
   email: 'ops@example.com',
   jurisdiction: 'AE',
@@ -287,7 +286,6 @@ const result = await sdk.registerMerchant({
 | Field | Type | Required | Description |
 |------|------|------|------|
 | `legalName` | `string` | Yes | Enterprise legal name (jointly unique with source, idempotent) |
-| `appId` | `string` | Yes | Developer app ID |
 | `alias` | `string` | No | Third-party-side enterprise identifier |
 | `email` | `string` | No | Enterprise contact email |
 | `dbaName` | `string` | No | Trading name |

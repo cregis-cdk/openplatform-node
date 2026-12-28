@@ -273,7 +273,6 @@ sdk.getAuthorizationUrl(params: {
 ```typescript
 const result = await sdk.registerMerchant({
   legalName: 'Example Trading Co.',
-  appId: 'your-app-id-uuid',
   alias: 'example-trading',
   email: 'ops@example.com',
   jurisdiction: 'AE',
@@ -287,7 +286,6 @@ const result = await sdk.registerMerchant({
 | 字段 | 类型 | 必填 | 说明 |
 |------|------|------|------|
 | `legalName` | `string` | 是 | 企业法定名称（与来源共同唯一，幂等） |
-| `appId` | `string` | 是 | 开发者应用 ID |
 | `alias` | `string` | 否 | 三方侧企业标识 |
 | `email` | `string` | 否 | 企业联系邮箱 |
 | `dbaName` | `string` | 否 | 商号 |

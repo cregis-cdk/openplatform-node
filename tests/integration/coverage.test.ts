@@ -151,9 +151,9 @@ describe('Payout — createPayout', () => {
 // ============ Merchant / User / Board ============
 
 describe('Merchant / User / Board', () => {
-  it('registerMerchant rejects a payload missing legalName/appId', async () => {
+  it('registerMerchant rejects a payload missing legalName', async () => {
     await expectBusinessError(
-      () => sdk.registerMerchant({ legalName: '', appId: '' } as any),
+      () => sdk.registerMerchant({ legalName: '' } as any),
       'registerMerchant',
     );
   }, 15000);

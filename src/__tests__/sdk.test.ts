@@ -147,7 +147,7 @@ describe('CregisCdkClient merchant/user/board endpoints', () => {
   it('registerMerchant posts to /merchant/register with basic signature (no authorizationId)', async () => {
     const sdk = createSDK();
     const spy = spyPost();
-    await sdk.registerMerchant({ legalName: 'Acme', appId: config.appId } as any);
+    await sdk.registerMerchant({ legalName: 'Acme' } as any);
     const [url, body] = lastPost(spy as any);
     expect(url).toBe('/api/thirdparty/merchant/register');
     expect((body.basic as any).authorizationId).toBeUndefined();
@@ -157,7 +157,7 @@ describe('CregisCdkClient merchant/user/board endpoints', () => {
     const sdk = createSDK();
     const spy = spyPost();
     await sdk.registerMerchant(
-      { legalName: 'Acme', appId: config.appId } as any,
+      { legalName: 'Acme' } as any,
       RAK,
     );
     const [url, body] = lastPost(spy as any);
